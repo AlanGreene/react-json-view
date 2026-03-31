@@ -4,8 +4,6 @@
 import React from 'react';
 import ReactDom from 'react-dom';
 
-import Moment from 'moment';
-
 //import the react-json-view component (installed with npm)
 import JsonViewer from './../../src/js/index';
 
@@ -14,44 +12,9 @@ ReactDom.render(
     <div>
         {/* just pass in your JSON to the src attribute */}
         <JsonViewer
-            sortKeys
             style={{ padding: '30px', backgroundColor: 'white' }}
             src={getExampleJson1()}
-            quotesOnKeys={false}
-            collapseStringsAfterLength={12}
-            onEdit={e => {
-                console.log('edit callback', e);
-                if (e.new_value == 'error') {
-                    return false;
-                }
-            }}
-            onDelete={e => {
-                console.log('delete callback', e);
-            }}
-            onAdd={e => {
-                console.log('add callback', e);
-                if (e.new_value == 'error') {
-                    return false;
-                }
-            }}
-            onSelect={e => {
-                console.log('select callback', e);
-                console.log(e.namespace);
-            }}
-            displayObjectSize={true}
             name={'dev-server'}
-            enableClipboard={copy => {
-                console.log('you copied to clipboard!', copy);
-            }}
-            shouldCollapse={({ src, namespace, type }) => {
-                if (type === 'array' && src.indexOf('test') > -1) {
-                    return true;
-                } else if (namespace.indexOf('moment') > -1) {
-                    return true;
-                }
-                return false;
-            }}
-            defaultValue=""
         />
 
         <br />
@@ -61,29 +24,7 @@ ReactDom.render(
             src={getExampleJson1()}
             theme="railscasts"
             validationMessage="You're doing something wrong."
-            collapseStringsAfterLength={15}
-            onEdit={e => {
-                console.log(e);
-                if (e.new_value === 'error') {
-                    return false;
-                }
-            }}
-            onDelete={e => {
-                console.log(e);
-            }}
-            onAdd={e => {
-                console.log(e);
-                if (e.new_value === 'error') {
-                    return false;
-                }
-            }}
             name={false}
-            iconStyle="triangle"
-            shouldCollapse={({ src, type }) =>
-                type === 'object' &&
-                src.constructor &&
-                src.constructor.name === 'Moment'
-            }
         />
 
         <br />
@@ -93,7 +34,6 @@ ReactDom.render(
             src={getExampleJson2()}
             collapsed={true}
             name={'feature_set'}
-            displayDataTypes={false}
             indentWidth={2}
         />
 
@@ -104,7 +44,6 @@ ReactDom.render(
             src={getExampleJson2()}
             collapsed={1}
             name={'feature_set'}
-            displayDataTypes={false}
             indentWidth={5}
         />
 
@@ -116,9 +55,6 @@ ReactDom.render(
             collapsed={true}
             name={'collapsed_by_default_example'}
             indentWidth={8}
-            displayObjectSize={false}
-            displayDataTypes={false}
-            enableClipboard={false}
         />
 
         <br />
@@ -127,20 +63,13 @@ ReactDom.render(
         <JsonViewer
             src={getExampleArray()}
             theme="solarized"
-            onEdit={edit => {
-                console.log(edit);
-            }}
         />
 
         <br />
 
         {/* custom theme example */}
         <JsonViewer
-            enableClipboard={false}
             src={getExampleJson1()}
-            shouldCollapse={({ src, namespace, type }) =>
-                namespace.indexOf('moment') > -1
-            }
             theme={{
                 base00: 'white',
                 base01: '#ddd',
@@ -198,10 +127,7 @@ function getExampleJson1() {
                 }
             }
         },
-        string_number: '1234',
-        date: new Date(),
-        moment: Moment(),
-        regexp: /[0-9]/gi
+        string_number: '1234'
     };
 }
 
@@ -275,7 +201,6 @@ function getExampleJson4() {
 function getExampleArray() {
     return [
         'you can also display arrays!',
-        new Date(),
         1,
         2,
         3,

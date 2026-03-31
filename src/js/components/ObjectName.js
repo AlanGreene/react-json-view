@@ -5,7 +5,6 @@ export default function getObjectName(props) {
     const {
         parent_type,
         namespace,
-        quotesOnKeys,
         theme,
         jsvRoot,
         name,
@@ -28,15 +27,7 @@ export default function getObjectName(props) {
     } else {
         return (
             <span {...Theme(theme, 'object-name')} key={namespace}>
-                <span class="object-key">
-                    {quotesOnKeys && (
-                        <span style={{ verticalAlign: 'top' }}>"</span>
-                    )}
-                    <span>{display_name}</span>
-                    {quotesOnKeys && (
-                        <span style={{ verticalAlign: 'top' }}>"</span>
-                    )}
-                </span>
+                <span class="object-key">{display_name}</span>
                 <span {...Theme(theme, 'colon')}>:</span>
             </span>
         );

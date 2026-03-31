@@ -1,9 +1,8 @@
 import React from 'react';
 import Theme from './../themes/getStyle';
 
-import VariableMeta from './VariableMeta';
 import ObjectName from './ObjectName';
-import ObjectComponent from './DataTypes/Object';
+import { JsonObject as ObjectComponent } from './DataTypes';
 
 //icons
 import { CollapsedIcon, ExpandedIcon } from './ToggleIcons';
@@ -31,13 +30,13 @@ export default class extends React.PureComponent {
     };
 
     getExpandedIcon(i) {
-        const { theme, iconStyle } = this.props;
+        const { theme } = this.props;
 
         if (this.state.expanded[i]) {
-            return <ExpandedIcon {...{ theme, iconStyle }} />;
+            return <ExpandedIcon {...{ theme }} />;
         }
 
-        return <CollapsedIcon {...{ theme, iconStyle }} />;
+        return <CollapsedIcon {...{ theme }} />;
     }
 
     render() {
@@ -73,9 +72,6 @@ export default class extends React.PureComponent {
             >
                 <ObjectName {...this.props} />
 
-                <span>
-                    <VariableMeta size={src.length} {...this.props} />
-                </span>
                 {[...Array(groups)].map((_, i) => (
                     <div
                         key={i}

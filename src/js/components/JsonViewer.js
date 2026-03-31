@@ -1,5 +1,5 @@
 import React from 'react';
-import JsonObject from './DataTypes/Object';
+import { JsonObject } from './DataTypes';
 import ArrayGroup from './ArrayGroup';
 
 export default class extends React.PureComponent {

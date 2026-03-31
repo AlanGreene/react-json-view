@@ -1,12 +1,7 @@
 import React from 'react';
-import { polyfill } from 'react-lifecycles-compat';
 import { toType } from './../../helpers/util';
 
-//data type components
-import { JsonObject } from './DataTypes';
-
 import VariableEditor from './../VariableEditor';
-import VariableMeta from './../VariableMeta';
 import ArrayGroup from './../ArrayGroup';
 import ObjectName from './../ObjectName';
 
@@ -24,10 +19,10 @@ const DEPTH_INCREMENT = 1;
 //single indent is 5px
 const SINGLE_INDENT = 5;
 
-class RjvObject extends React.PureComponent {
+class JsonObject extends React.PureComponent {
     constructor(props) {
         super(props);
-        const state = RjvObject.getState(props);
+        const state = JsonObject.getState(props);
         this.state = {
             ...state,
             prevProps: {}
@@ -72,7 +67,7 @@ class RjvObject extends React.PureComponent {
             nextProps.namespace !== prevProps.namespace ||
             nextProps.rjvId !== prevProps.rjvId
         ) {
-            const newState = RjvObject.getState(nextProps);
+            const newState = JsonObject.getState(nextProps);
             return {
                 ...newState,
                 prevProps: nextProps
@@ -129,16 +124,8 @@ class RjvObject extends React.PureComponent {
         }
     };
 
-    getObjectMetaData = src => {
-        const { rjvId, theme } = this.props;
-        const { size, hovered } = this.state;
-        return (
-            <VariableMeta rowHovered={hovered} size={size} {...this.props} />
-        );
-    };
-
     getBraceStart(object_type, expanded) {
-        const { src, theme, iconStyle, parent_type } = this.props;
+        const { src, theme, parent_type } = this.props;
 
         if (parent_type === 'array_group') {
             return (
@@ -146,7 +133,6 @@ class RjvObject extends React.PureComponent {
                     <span {...Theme(theme, 'brace')}>
                         {object_type === 'array' ? '[' : '{'}
                     </span>
-                    {expanded ? this.getObjectMetaData(src) : null}
                 </span>
             );
         }
@@ -165,14 +151,13 @@ class RjvObject extends React.PureComponent {
                         class="icon-container"
                         {...Theme(theme, 'icon-container')}
                     >
-                        <IconComponent {...{ theme, iconStyle }} />
+                        <IconComponent {...{ theme }} />
                     </div>
                     <ObjectName {...this.props} />
                     <span {...Theme(theme, 'brace')}>
                         {object_type === 'array' ? '[' : '{'}
                     </span>
                 </span>
-                {expanded ? this.getObjectMetaData(src) : null}
             </span>
         );
     }
@@ -189,7 +174,6 @@ class RjvObject extends React.PureComponent {
             parent_type,
             theme,
             jsvRoot,
-            iconStyle,
             ...rest
         } = this.props;
 
@@ -218,7 +202,6 @@ class RjvObject extends React.PureComponent {
                 {expanded
                     ? this.getObjectContent(depth, src, {
                           theme,
-                          iconStyle,
                           ...rest
                       })
                     : this.getEllipsis()}
@@ -231,7 +214,6 @@ class RjvObject extends React.PureComponent {
                     >
                         {object_type === 'array' ? ']' : '}'}
                     </span>
-                    {expanded ? null : this.getObjectMetaData(src)}
                 </span>
             </div>
         );
@@ -249,9 +231,6 @@ class RjvObject extends React.PureComponent {
         let elements = [],
             variable;
         let keys = Object.keys(variables || {});
-        if (this.props.sortKeys && object_type !== 'array') {
-            keys = keys.sort();
-        }
 
         keys.forEach(name => {
             variable = new JsonVariable(name, variables[name]);
@@ -322,7 +301,5 @@ class JsonVariable {
     }
 }
 
-polyfill(RjvObject);
-
 //export component
-export default RjvObject;
+export default JsonObject;
